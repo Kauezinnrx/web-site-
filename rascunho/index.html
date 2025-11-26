@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Vandrink's — Drinks Premium</title>
+  <meta name="description" content="Loja online de drinks premium — Caipirinha, Mojito, Margarita, Piña Colada. Entrega rápida.">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+
+      <!-- LOGO -->
+      <div class="logo">
+        <img src="logo.jpeg" alt="Logo Vandrink's">
+      </div>
+
+      <div>
+        <h1>Vandrink's</h1>
+        <div class="sub">Loja online • Entrega rápida</div>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#drinks">Produtos</a></li>
+        <li><a href="#video">Vídeo</a></li>
+        <li><a href="#contatos">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h2 id="hero-title">Drinks incríveis — entregues na sua porta</h2>
+      <p class="muted">Selecionados com ingredientes premium, prontos para servir.</p>
+
+      <div class="cta">
+        <button class="btn" onclick="scrollToSection('drinks')">Comprar agora</button>
+      </div>
+
+      <div class="hero-badges">
+        <div class="small-card">
+          <div class="score">4.9 ★</div>
+          <div class="muted">Avaliações</div>
+        </div>
+        <div class="small-card">
+          <div class="score">Entrega</div>
+          <div class="muted">Rápida & segura</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO -->
+    <aside class="video-card" id="video">
+      <div class="video-title">Como montar o drink perfeito</div>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/wiGYvz9O7N4?rel=0&modestbranding=1"
+          title="YouTube video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </aside>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="products" id="drinks">
+    <h3 class="section-title">Nossos Drinks</h3>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- CONTATOS -->
+  <section id="contatos" class="contacts container">
+    <h3 class="section-title">Fale com os responsáveis</h3>
+
+    <div class="contact-box">
+      <!-- Instagram -->
+      <a href="https://instagram.com/vandrinksbr" target="_blank" class="contact-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" class="icon">
+        <span>@vandrinksbr</span>
+      </a>
+
+      <!-- WhatsApp -->
+      <a href="https://wa.me/5511960662705" target="_blank" class="contact-item">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" class="icon">
+        <span>(11) 96066-2705</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- CARRINHO FLOTANTE -->
+<div class="cart" id="cartBtn" onclick="openCart()">
+  🛒 <span id="cartCount">0</span>
+</div>
+
+<!-- MODAL DO CARRINHO -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Seu carrinho</h3>
+    <ul id="cartList"></ul>
+
+    <div class="total-line">
+      <span>Total:</span>
+      <b>R$ <span id="totalPrice">0,00</span></b>
+    </div>
+
+    <button class="btn" onclick="proceedToCheckout()">Finalizar compra</button>
+    <button class="btn ghost" onclick="closeCart()">Continuar comprando</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="overlayCheckout">
+  <div class="modal">
+    <h3>Checkout</h3>
+
+    <form id="checkoutForm" onsubmit="event.preventDefault(); confirmOrder();">
+      <label>Nome completo</label>
+      <input id="c_name" required>
+
+      <label>Email</label>
+      <input id="c_email" type="email" required>
+
+      <label>Endereço</label>
+      <input id="c_address" required>
+
+      <label>Telefone</label>
+      <input id="c_phone">
+
+      <button class="btn" type="submit">Pagar (simulado)</button>
+      <button class="btn ghost" type="button" onclick="closeCheckout()">Cancelar</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    Vandrink's © <span id="year"></span>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
